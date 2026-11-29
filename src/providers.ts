@@ -105,6 +105,10 @@ import {
   checkForClickio,
   checkForPieCookieBanner,
   checkForTlcCookieConsent,
+  checkForKjellmannConsent,
+  checkForDsslCookiesBanner,
+  checkForEnsighten,
+  checkForCanvaCookie,
 } from './checks';
 import {
   closeOrRejectACookie,
@@ -213,6 +217,10 @@ import {
   closeOrRejectClickio,
   closeOrRejectPieCookieBanner,
   closeOrRejectTlcCookieConsent,
+  closeOrRejectKjellmannConsent,
+  closeOrRejectDsslCookiesBanner,
+  closeOrRejectEnsighten,
+  closeOrRejectCanvaCookie,
 } from './rejectFlows';
 import { CookiePopupCheck } from './types';
 
@@ -851,6 +859,30 @@ export const commonCookiePopupChecks: CookiePopupCheck[] = [
     name: 'tlc-cookie-consent',
     check: checkForTlcCookieConsent,
     rejectOrClose: closeOrRejectTlcCookieConsent,
+    successful: false,
+  },
+  {
+    name: 'kjellmann-consent',
+    check: checkForKjellmannConsent,
+    rejectOrClose: closeOrRejectKjellmannConsent,
+    successful: false,
+  },
+  {
+    name: 'dssl-cookies-banner',
+    check: checkForDsslCookiesBanner,
+    rejectOrClose: closeOrRejectDsslCookiesBanner,
+    successful: false,
+  },
+  {
+    name: 'ensighten',
+    check: checkForEnsighten,
+    rejectOrClose: closeOrRejectEnsighten,
+    successful: false,
+  },
+  {
+    name: 'canva-cookie',
+    check: checkForCanvaCookie,
+    rejectOrClose: closeOrRejectCanvaCookie,
     successful: false,
   },
 ];
