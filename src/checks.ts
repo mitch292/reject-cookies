@@ -227,3 +227,25 @@ export const checkForPieCookieBanner = (): boolean =>
 // checkboxes and an "Accept Selection" button.
 export const checkForTlcCookieConsent = (): boolean =>
   !!document.querySelector<HTMLButtonElement>('#cookie-consent #cookie-consent-btn-accept-some');
+// Kjellmann's storefront banner buttons carry data-consent-action; an inline script adds
+// privacy-consent-pending to <html> until a choice is stored.
+export const checkForKjellmannConsent = (): boolean =>
+  document.documentElement.classList.contains('privacy-consent-pending') &&
+  !!document.querySelector<HTMLButtonElement>('button[data-consent-action="reject"]');
+// DSSL's Bitrix cookie banner has no reject button; settings expose per-category checkboxes
+// and a "save settings" button.
+export const checkForDsslCookiesBanner = (): boolean =>
+  !!document.querySelector<HTMLDivElement>('.js-cookiesBanner.is-active .js-cookiesConfirm');
+// Ensighten privacy banner (e.g. Travelodge) is shown with display: block until a choice is made.
+export const checkForEnsighten = (): boolean =>
+  isDisplayed(document.getElementById('ensNotifyBanner'));
+// Canva's consent dialog uses hashed class names and generated IDs; the dialog role plus its
+// cookie-policy link is the stable hook.
+export const getCanvaCookieDialog = (): HTMLElement | null => {
+  if (!/(^|\.)canva\.com$/.test(window.location.hostname)) return null;
+  const link = document.querySelector<HTMLAnchorElement>(
+    '[role="dialog"] a[href*="/policies/cookies-policy"]'
+  );
+  return link?.closest<HTMLElement>('[role="dialog"]') ?? null;
+};
+export const checkForCanvaCookie = (): boolean => !!getCanvaCookieDialog();

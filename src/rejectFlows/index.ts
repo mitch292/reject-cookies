@@ -3,7 +3,7 @@ import {
   rejectUserCentricsSecondaryFlow,
   rejectUserCentricsTertiaryFlow,
 } from './userCentrics';
-import { getVisibleCookiebotCustomReject } from '../checks';
+import { getCanvaCookieDialog, getVisibleCookiebotCustomReject } from '../checks';
 
 export const closeOrRejectOneTrust = () => {
   const rejectButton = document.getElementById('onetrust-reject-all-handler');
@@ -190,13 +190,24 @@ export const rejectOrCloseUCGDPR = () => {
 export const closeOrRejectDidomi = () => {
   const popUp = document.getElementById('didomi-popup');
   if (!popUp) {
-    //if not in the popup flow, check the footer
-    const footer = document.getElementById('didomi-host');
-    if (footer) {
-      footer.remove();
+    const host = document.getElementById('didomi-host');
+    if (!host) {
+      return false;
+    }
+    // The SDK injects an empty #didomi-host before the notice renders; removing it then stops
+    // the notice from ever rendering and marks the provider done, so wait for content
+    const noticeDisagree = host.querySelector<HTMLElement>(
+      '#didomi-notice-disagree-button, .didomi-continue-without-agreeing'
+    );
+    if (noticeDisagree) {
+      noticeDisagree.click();
       return true;
     }
-    return false;
+    if (!host.querySelector('#didomi-notice')) {
+      return false;
+    }
+    host.remove();
+    return true;
   }
 
   // First check for the reject span with a button role
@@ -1580,7 +1591,9 @@ export const closeOrRejectCookieFirst = () => {
 
 export const closeOrRejectABConsent = () => {
   const root = document.getElementById('__abconsent-cmp');
-  if (!root) {
+  // The loader injects an empty root before the dialog renders; wait for it instead of
+  // removing the root and marking the provider done
+  if (!root || root.childElementCount === 0) {
     return false;
   }
 
@@ -1608,7 +1621,9 @@ export const closeOrRejectABConsent = () => {
         text === 'reject' ||
         text === 'refuse'
       ) {
-        btn.click();
+        // Newer Sirdata templates wrap the label in a [data-sd-override] span; clicking it
+        // bubbles to the button so either listener placement is covered
+        (btn.querySelector<HTMLElement>('[data-sd-override]') ?? btn).click();
         clicked = true;
       }
     }
@@ -2433,5 +2448,80 @@ export const closeOrRejectTlcCookieConsent = () => {
 
   dialog.remove();
   document.body.style.overflow = '';
+  return true;
+};
+
+export const closeOrRejectKjellmannConsent = () => {
+  const rejectBtn = document.querySelector<HTMLButtonElement>(
+    'button[data-consent-action="reject"]'
+  );
+  if (!rejectBtn) {
+    return false;
+  }
+
+  // The inline consent script captures this click even before hydration and replays it later
+  rejectBtn.click();
+  document.documentElement.classList.remove('privacy-consent-pending');
+  return true;
+};
+
+export const closeOrRejectDsslCookiesBanner = () => {
+  const banner = document.querySelector<HTMLDivElement>('.js-cookiesBanner.is-active');
+  if (!banner) {
+    return false;
+  }
+
+  const saveBtn = banner.querySelector<HTMLButtonElement>('.js-cookiesConfirm');
+  if (saveBtn) {
+    banner.querySelectorAll<HTMLInputElement>('input.js-cookiesCheckbox').forEach(checkbox => {
+      if (checkbox.checked) {
+        checkbox.click();
+      }
+    });
+    saveBtn.click();
+    return true;
+  }
+
+  banner.classList.remove('is-active');
+  return true;
+};
+
+export const closeOrRejectEnsighten = () => {
+  const banner = document.getElementById('ensNotifyBanner');
+  if (!banner) {
+    return false;
+  }
+
+  const rejectBtn = document.getElementById('ensRejectAll') as HTMLButtonElement | null;
+  if (rejectBtn) {
+    rejectBtn.click();
+  } else {
+    banner.remove();
+  }
+
+  const backdrop = document.getElementById('ensBannerBG');
+  if (backdrop) {
+    backdrop.style.display = 'none';
+  }
+  document.body.style.overflow = '';
+  return true;
+};
+
+export const closeOrRejectCanvaCookie = () => {
+  const dialog = getCanvaCookieDialog();
+  if (!dialog) {
+    return false;
+  }
+
+  const rejectBtn = Array.from(dialog.querySelectorAll<HTMLButtonElement>('button')).find(btn =>
+    /^reject all/i.test(btn.textContent?.trim() ?? '')
+  );
+  if (rejectBtn) {
+    rejectBtn.click();
+    return true;
+  }
+
+  // Localised banners: hide the non-modal dialog instead of removing React-managed nodes
+  dialog.style.display = 'none';
   return true;
 };
