@@ -109,6 +109,11 @@ import {
   checkForDsslCookiesBanner,
   checkForEnsighten,
   checkForCanvaCookie,
+  checkForNordConsentWidget,
+  checkForWyckoffCookieConsent,
+  checkForFruugoCookieConsent,
+  checkForMagefanCookieConsent,
+  checkForXtbCookiesBar,
 } from './checks';
 import {
   closeOrRejectACookie,
@@ -221,6 +226,11 @@ import {
   closeOrRejectDsslCookiesBanner,
   closeOrRejectEnsighten,
   closeOrRejectCanvaCookie,
+  closeOrRejectNordConsentWidget,
+  closeOrRejectWyckoffCookieConsent,
+  closeOrRejectFruugoCookieConsent,
+  closeOrRejectMagefanCookieConsent,
+  closeOrRejectXtbCookiesBar,
 } from './rejectFlows';
 import { CookiePopupCheck } from './types';
 
@@ -883,6 +893,36 @@ export const commonCookiePopupChecks: CookiePopupCheck[] = [
     name: 'canva-cookie',
     check: checkForCanvaCookie,
     rejectOrClose: closeOrRejectCanvaCookie,
+    successful: false,
+  },
+  {
+    name: 'nord-consent-widget',
+    check: checkForNordConsentWidget,
+    rejectOrClose: closeOrRejectNordConsentWidget,
+    successful: false,
+  },
+  {
+    name: 'wyckoff-cookie-consent',
+    check: checkForWyckoffCookieConsent,
+    rejectOrClose: closeOrRejectWyckoffCookieConsent,
+    successful: false,
+  },
+  {
+    name: 'fruugo-cookie-consent',
+    check: checkForFruugoCookieConsent,
+    rejectOrClose: closeOrRejectFruugoCookieConsent,
+    successful: false,
+  },
+  {
+    name: 'magefan-cookie-consent',
+    check: checkForMagefanCookieConsent,
+    rejectOrClose: closeOrRejectMagefanCookieConsent,
+    successful: false,
+  },
+  {
+    name: 'xtb-cookies-bar',
+    check: checkForXtbCookiesBar,
+    rejectOrClose: closeOrRejectXtbCookiesBar,
     successful: false,
   },
 ];

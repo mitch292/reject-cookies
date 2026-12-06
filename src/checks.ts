@@ -249,3 +249,21 @@ export const getCanvaCookieDialog = (): HTMLElement | null => {
   return link?.closest<HTMLElement>('[role="dialog"]') ?? null;
 };
 export const checkForCanvaCookie = (): boolean => !!getCanvaCookieDialog();
+// NordVPN's consent widget stays in the page after a choice is stored, so only report it on screen.
+export const checkForNordConsentWidget = (): boolean =>
+  isOnScreen(document.getElementById('consent-widget-container')) &&
+  !!document.querySelector<HTMLButtonElement>('[data-testid="consent-widget-reject-all"]');
+// Trading Wyckoff's inline banner slides in by dropping translate-y-full once its handlers are bound.
+export const checkForWyckoffCookieConsent = (): boolean =>
+  !!document.querySelector<HTMLButtonElement>(
+    '#cookie-consent:not(.translate-y-full) #cookie-reject'
+  );
+// Fruugo renders its consent prompt as an open <dialog> tagged with data-modal-type.
+export const checkForFruugoCookieConsent = (): boolean =>
+  !!document.querySelector<HTMLDialogElement>('dialog[data-modal-type="cookie-consent"][open]');
+// Magefan Cookie Consent (Magento) opens dialog.mf-cookie-modal-container via showModal().
+export const checkForMagefanCookieConsent = (): boolean =>
+  !!document.querySelector<HTMLDialogElement>('dialog.mf-cookie-modal-container[open]');
+// XTB's cookie bar has no reject button; its settings popup has per-category switches.
+export const checkForXtbCookiesBar = (): boolean =>
+  isOnScreen(document.querySelector<HTMLDivElement>('#cookieBar.cookies-bar'));
