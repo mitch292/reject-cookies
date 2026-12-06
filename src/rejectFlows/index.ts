@@ -2525,3 +2525,101 @@ export const closeOrRejectCanvaCookie = () => {
   dialog.style.display = 'none';
   return true;
 };
+
+export const closeOrRejectNordConsentWidget = () => {
+  const container = document.getElementById('consent-widget-container');
+  if (!container) {
+    return false;
+  }
+
+  const rejectBtn = container.querySelector<HTMLButtonElement>(
+    '[data-testid="consent-widget-reject-all"]'
+  );
+  if (rejectBtn) {
+    rejectBtn.click();
+    return true;
+  }
+
+  container.remove();
+  document.body.style.overflow = '';
+  return true;
+};
+
+export const closeOrRejectWyckoffCookieConsent = () => {
+  const banner = document.getElementById('cookie-consent');
+  if (!banner) {
+    return false;
+  }
+
+  const rejectBtn = banner.querySelector<HTMLButtonElement>('#cookie-reject');
+  if (rejectBtn) {
+    rejectBtn.click();
+    return true;
+  }
+
+  banner.classList.add('translate-y-full');
+  document.documentElement.classList.remove('cookie-open');
+  return true;
+};
+
+export const closeOrRejectFruugoCookieConsent = () => {
+  const dialog = document.querySelector<HTMLDialogElement>(
+    'dialog[data-modal-type="cookie-consent"][open]'
+  );
+  if (!dialog) {
+    return false;
+  }
+
+  // The reject button has no stable attributes, only its label
+  const rejectBtn = Array.from(dialog.querySelectorAll<HTMLButtonElement>('button')).find(btn =>
+    /^reject/i.test(btn.textContent?.trim() ?? '')
+  );
+  if (rejectBtn) {
+    rejectBtn.click();
+    return true;
+  }
+
+  dialog.close();
+  document.body.style.overflow = '';
+  return true;
+};
+
+export const closeOrRejectMagefanCookieConsent = () => {
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.mf-cookie-modal-container');
+  if (!dialog) {
+    return false;
+  }
+
+  // Sites can hide the decline button with CSS; its click handler is still bound
+  const declineBtn = dialog.querySelector<HTMLButtonElement>('.mf-decline');
+  if (declineBtn) {
+    declineBtn.click();
+  }
+
+  if (dialog.open) {
+    dialog.close();
+  }
+  document.body.style.overflow = '';
+  return true;
+};
+
+// XTB: no reject button, so switch off the optional categories in the settings popup and save.
+export const closeOrRejectXtbCookiesBar = () => {
+  const bar = document.getElementById('cookieBar');
+  if (!bar) {
+    return false;
+  }
+
+  const popup = document.getElementById('cookiesPopup');
+  const saveBtn = popup?.querySelector<HTMLButtonElement>('.js-save-settings');
+  if (popup && saveBtn) {
+    popup
+      .querySelectorAll<HTMLButtonElement>('.cookies-popup-switch.active:not(.is-required)')
+      .forEach(toggle => toggle.click());
+    saveBtn.click();
+    return true;
+  }
+
+  bar.remove();
+  return true;
+};
