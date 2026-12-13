@@ -114,6 +114,12 @@ import {
   checkForFruugoCookieConsent,
   checkForMagefanCookieConsent,
   checkForXtbCookiesBar,
+  checkForSwissupCookieBar,
+  checkForGlavredCookies,
+  checkForReactCookieConsent,
+  checkForCookiePolicyBanner,
+  checkForConsentModalCookieSettings,
+  checkForInfomaniakRgpd,
 } from './checks';
 import {
   closeOrRejectACookie,
@@ -231,6 +237,12 @@ import {
   closeOrRejectFruugoCookieConsent,
   closeOrRejectMagefanCookieConsent,
   closeOrRejectXtbCookiesBar,
+  closeOrRejectSwissupCookieBar,
+  closeOrRejectGlavredCookies,
+  closeOrRejectReactCookieConsent,
+  closeOrRejectCookiePolicyBanner,
+  closeOrRejectConsentModalCookieSettings,
+  closeOrRejectInfomaniakRgpd,
 } from './rejectFlows';
 import { CookiePopupCheck } from './types';
 
@@ -923,6 +935,42 @@ export const commonCookiePopupChecks: CookiePopupCheck[] = [
     name: 'xtb-cookies-bar',
     check: checkForXtbCookiesBar,
     rejectOrClose: closeOrRejectXtbCookiesBar,
+    successful: false,
+  },
+  {
+    name: 'swissup-cookie-bar',
+    check: checkForSwissupCookieBar,
+    rejectOrClose: closeOrRejectSwissupCookieBar,
+    successful: false,
+  },
+  {
+    name: 'glavred-cookies',
+    check: checkForGlavredCookies,
+    rejectOrClose: closeOrRejectGlavredCookies,
+    successful: false,
+  },
+  {
+    name: 'react-cookie-consent',
+    check: checkForReactCookieConsent,
+    rejectOrClose: closeOrRejectReactCookieConsent,
+    successful: false,
+  },
+  {
+    name: 'cookie-policy-banner',
+    check: checkForCookiePolicyBanner,
+    rejectOrClose: closeOrRejectCookiePolicyBanner,
+    successful: false,
+  },
+  {
+    name: 'vileda-consent-modal',
+    check: checkForConsentModalCookieSettings,
+    rejectOrClose: closeOrRejectConsentModalCookieSettings,
+    successful: false,
+  },
+  {
+    name: 'infomaniak-rgpd',
+    check: checkForInfomaniakRgpd,
+    rejectOrClose: closeOrRejectInfomaniakRgpd,
     successful: false,
   },
 ];
