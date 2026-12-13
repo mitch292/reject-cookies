@@ -3,7 +3,11 @@ import {
   rejectUserCentricsSecondaryFlow,
   rejectUserCentricsTertiaryFlow,
 } from './userCentrics';
-import { getCanvaCookieDialog, getVisibleCookiebotCustomReject } from '../checks';
+import {
+  getCanvaCookieDialog,
+  getInfomaniakRgpdModal,
+  getVisibleCookiebotCustomReject,
+} from '../checks';
 
 export const closeOrRejectOneTrust = () => {
   const rejectButton = document.getElementById('onetrust-reject-all-handler');
@@ -2621,5 +2625,108 @@ export const closeOrRejectXtbCookiesBar = () => {
   }
 
   bar.remove();
+  return true;
+};
+
+export const closeOrRejectSwissupCookieBar = () => {
+  const bar = document.getElementById('cookie-consent-bar');
+  if (!bar) {
+    return false;
+  }
+
+  // "Deny" stores necessary-only consent; the only other <button> is "Accept All"
+  const denyBtn =
+    bar.querySelector<HTMLButtonElement>('button[\\@click="acceptNecessary()"]') ||
+    bar.querySelector<HTMLButtonElement>('button.btn-secondary');
+  if (denyBtn) {
+    denyBtn.click();
+    return true;
+  }
+
+  bar.style.display = 'none';
+  return true;
+};
+
+// Glavred: accept-only bar, so remove it.
+export const closeOrRejectGlavredCookies = () => {
+  const banner = document
+    .querySelector<HTMLDivElement>('.cookies .cookies__agree')
+    ?.closest('.cookies');
+  if (!banner) {
+    return false;
+  }
+  banner.remove();
+  return true;
+};
+
+export const closeOrRejectReactCookieConsent = () => {
+  const declineBtn = document.getElementById('rcc-decline-button');
+  if (declineBtn) {
+    declineBtn.click();
+    return true;
+  }
+  return false;
+};
+
+export const closeOrRejectCookiePolicyBanner = () => {
+  const banner = document.querySelector<HTMLDivElement>('.cookie-policy-banner');
+  if (!banner) {
+    return false;
+  }
+
+  // Buttons are plain divs; "Essential Only" is the custom button without the border-none "Edit"
+  const essentialBtn =
+    Array.from(banner.querySelectorAll<HTMLElement>('.cookie-policy-banner-btn')).find(btn =>
+      /essential|necessary|reject/i.test(btn.textContent ?? '')
+    ) || banner.querySelector<HTMLElement>('.cookie-policy-banner-custom-btn:not(.border-none)');
+  if (essentialBtn) {
+    essentialBtn.click();
+    return true;
+  }
+
+  banner.remove();
+  return true;
+};
+
+export const closeOrRejectConsentModalCookieSettings = () => {
+  const modal = document.querySelector<HTMLDivElement>('#cookieSettings.consent-modal');
+  if (!modal) {
+    return false;
+  }
+
+  const rejectBtn = document.getElementById('rejectAllButton');
+  if (rejectBtn) {
+    rejectBtn.click();
+    return true;
+  }
+
+  modal.remove();
+  document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+  document.body.classList.remove('modal-open');
+  document.body.style.overflow = '';
+  return true;
+};
+
+export const closeOrRejectInfomaniakRgpd = () => {
+  const modal = getInfomaniakRgpdModal();
+  if (!modal) {
+    return false;
+  }
+
+  // The buttons have no attributes: "Accept all" then "Refuse" (label is localised)
+  const buttons = Array.from(
+    modal.querySelectorAll<HTMLButtonElement>('module-rgpd-body-component .buttons > button')
+  );
+  const refuseBtn =
+    buttons.find(btn =>
+      /refus|reject|decline|deny|ablehn|rifiut|rechaz/i.test(btn.textContent ?? '')
+    ) || buttons[1];
+  if (refuseBtn) {
+    refuseBtn.click();
+    return true;
+  }
+
+  document.querySelector('module-rgpd-component')?.remove();
+  document.body.style.overflow = '';
   return true;
 };

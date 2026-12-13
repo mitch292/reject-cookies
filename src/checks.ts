@@ -267,3 +267,28 @@ export const checkForMagefanCookieConsent = (): boolean =>
 // XTB's cookie bar has no reject button; its settings popup has per-category switches.
 export const checkForXtbCookiesBar = (): boolean =>
   isOnScreen(document.querySelector<HTMLDivElement>('#cookieBar.cookies-bar'));
+// Swissup GDPR (Magento/Hyvä) bar, shown via Alpine x-show and kept in the page after a choice.
+export const checkForSwissupCookieBar = (): boolean =>
+  isOnScreen(document.getElementById('cookie-consent-bar')) &&
+  !!document.querySelector('#cookie-consent-bar button');
+// Glavred's bar only offers an accept button.
+export const checkForGlavredCookies = (): boolean =>
+  !!document.querySelector<HTMLDivElement>('.cookies > .cookies__container .cookies__agree');
+// react-cookie-consent banner (rcc-* button IDs), shown with its decline button enabled.
+export const checkForReactCookieConsent = (): boolean =>
+  !!document.getElementById('rcc-decline-button');
+// meCarreira's banner has no IDs, only its cookie-policy-banner class family.
+export const checkForCookiePolicyBanner = (): boolean =>
+  isOnScreen(document.querySelector<HTMLDivElement>('.cookie-policy-banner')) &&
+  !!document.querySelector('.cookie-policy-banner .cookie-policy-banner-buttons');
+// Vileda's Bootstrap consent modal stays in the page (hidden) after a choice.
+export const checkForConsentModalCookieSettings = (): boolean =>
+  isOnScreen(document.querySelector<HTMLDivElement>('#cookieSettings.consent-modal')) &&
+  !!document.getElementById('rejectAllButton');
+// Infomaniak's RGPD web component renders its modal inside an open shadow root, and renders
+// nothing there once consent is stored.
+export const getInfomaniakRgpdModal = (): HTMLElement | null =>
+  document
+    .querySelector('module-rgpd-component')
+    ?.shadowRoot?.querySelector<HTMLElement>('.modal') ?? null;
+export const checkForInfomaniakRgpd = (): boolean => !!getInfomaniakRgpdModal();
