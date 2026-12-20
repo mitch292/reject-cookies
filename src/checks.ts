@@ -35,8 +35,14 @@ export const checkForTrustee = (): boolean => !!document.getElementById('truste-
 export const checkForCmplz = (): boolean =>
   !!document.getElementById('cmplz-cookiebanner-container');
 export const checkForACookie = (): boolean => !!document.getElementById('a-cookie--message');
+// Sourcepoint inserts its container with display: none and only shows it (adding
+// html.sp-message-open) once the message iframe has loaded. Removing it before then marks the
+// provider done while the real message still opens later (e.g. bild.de), so wait until it is shown.
 export const checkForSourcepoint = (): boolean =>
-  !!document.querySelector<HTMLDivElement>('[id^="sp_message_container"]');
+  document.documentElement.classList.contains('sp-message-open') ||
+  Array.from(document.querySelectorAll<HTMLDivElement>('[id^="sp_message_container"]')).some(
+    isOnScreen
+  );
 export const checkForQuantcast = (): boolean =>
   !!document.querySelector<HTMLDivElement>('.qc-cmp-ui-container') ||
   !!document.getElementById('qc-cmp2-container');
@@ -267,3 +273,6 @@ export const checkForMagefanCookieConsent = (): boolean =>
 // XTB's cookie bar has no reject button; its settings popup has per-category switches.
 export const checkForXtbCookiesBar = (): boolean =>
   isOnScreen(document.querySelector<HTMLDivElement>('#cookieBar.cookies-bar'));
+// CHECK24 keeps its consent wrapper in the page and toggles the notice with an inline display style.
+export const checkForCheck24CookieConsent = (): boolean =>
+  isOnScreen(document.querySelector<HTMLDivElement>('.c24-cookie-consent-notice'));

@@ -114,6 +114,7 @@ import {
   checkForFruugoCookieConsent,
   checkForMagefanCookieConsent,
   checkForXtbCookiesBar,
+  checkForCheck24CookieConsent,
 } from './checks';
 import {
   closeOrRejectACookie,
@@ -231,6 +232,7 @@ import {
   closeOrRejectFruugoCookieConsent,
   closeOrRejectMagefanCookieConsent,
   closeOrRejectXtbCookiesBar,
+  closeOrRejectCheck24CookieConsent,
 } from './rejectFlows';
 import { CookiePopupCheck } from './types';
 
@@ -923,6 +925,12 @@ export const commonCookiePopupChecks: CookiePopupCheck[] = [
     name: 'xtb-cookies-bar',
     check: checkForXtbCookiesBar,
     rejectOrClose: closeOrRejectXtbCookiesBar,
+    successful: false,
+  },
+  {
+    name: 'check24-cookie-consent',
+    check: checkForCheck24CookieConsent,
+    rejectOrClose: closeOrRejectCheck24CookieConsent,
     successful: false,
   },
 ];

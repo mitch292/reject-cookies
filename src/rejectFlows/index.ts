@@ -2623,3 +2623,25 @@ export const closeOrRejectXtbCookiesBar = () => {
   bar.remove();
   return true;
 };
+
+// CHECK24: "Nur notwendige Cookies" (.c24-cookie-consent-functional) only keeps necessary cookies.
+// The server-rendered notice shows before its handler's Check24.cookieBanner.c24consent exists, so
+// an early click throws. Report failure after clicking to retry on the next tick; the check stops
+// matching once the notice is hidden.
+export const closeOrRejectCheck24CookieConsent = () => {
+  const wrapper = document.querySelector<HTMLDivElement>('.c24-cookie-consent-wrapper');
+  if (!wrapper) {
+    return false;
+  }
+
+  const rejectBtn = wrapper.querySelector<HTMLAnchorElement>('.c24-cookie-consent-functional');
+  if (rejectBtn) {
+    rejectBtn.click();
+    return false;
+  }
+
+  wrapper.remove();
+  document.body.classList.remove('c24-cc-visible');
+  document.body.style.overflow = '';
+  return true;
+};
