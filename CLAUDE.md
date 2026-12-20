@@ -55,7 +55,7 @@ These are the provider names as registered in `src/providers.ts`. Check this lis
 | `trustee` | `#truste-consent-track` | **BUG: shares selector with trustarc — needs its own selector** |
 | `cmplz` | `#cmplz-cookiebanner-container` | Complianz |
 | `acookie` | `#a-cookie--message` | |
-| `sourcepoint` | `[id^="sp_message_container"]` | Cross-origin iframe — element removal only |
+| `sourcepoint` | `[id^="sp_message_container"]` (on screen), `html.sp-message-open` | Cross-origin iframe — element removal only; container starts hidden, so wait until it is shown |
 | `quantcast` | `.qc-cmp-ui-container`, `#qc-cmp2-container` | v1 and v2 variants |
 | `iubenda` | `#iubenda-cs-banner` | |
 
