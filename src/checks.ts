@@ -276,3 +276,6 @@ export const checkForXtbCookiesBar = (): boolean =>
 // CHECK24 keeps its consent wrapper in the page and toggles the notice with an inline display style.
 export const checkForCheck24CookieConsent = (): boolean =>
   isOnScreen(document.querySelector<HTMLDivElement>('.c24-cookie-consent-notice'));
+// OVHcloud's in-house CMP renders .cmp-consent-modal with a "continue without accepting" link button.
+export const checkForOvhCloudCmp = (): boolean =>
+  isOnScreen(document.querySelector<HTMLDivElement>('.cmp .cmp-consent-modal'));

@@ -3,14 +3,16 @@ import {
   rejectUserCentricsSecondaryFlow,
   rejectUserCentricsTertiaryFlow,
 } from './userCentrics';
-import { getCanvaCookieDialog, getVisibleCookiebotCustomReject } from '../checks';
+import { checkForOneTrust, getCanvaCookieDialog, getVisibleCookiebotCustomReject } from '../checks';
 
 export const closeOrRejectOneTrust = () => {
   const rejectButton = document.getElementById('onetrust-reject-all-handler');
   if (rejectButton) {
     rejectButton.click();
     cleanupOneTrustOverlay();
-    return true;
+    // The banner can be on screen before OneTrust binds its handlers (e.g. vodafone.de), making an
+    // early click a no-op. Only report success once the banner is gone so later ticks retry.
+    return !checkForOneTrust();
   }
 
   const pcRefuseBtn = document.querySelector<HTMLButtonElement>('.ot-pc-refuse-all-handler');
@@ -2642,6 +2644,25 @@ export const closeOrRejectCheck24CookieConsent = () => {
 
   wrapper.remove();
   document.body.classList.remove('c24-cc-visible');
+  document.body.style.overflow = '';
+  return true;
+};
+
+// OVHcloud: "Fortfahren, ohne zu akzeptieren" / "Continue without accepting" (#header_tc_privacy_button)
+// rejects all optional trackers.
+export const closeOrRejectOvhCloudCmp = () => {
+  const modal = document.querySelector<HTMLDivElement>('.cmp .cmp-consent-modal');
+  if (!modal) {
+    return false;
+  }
+
+  const rejectBtn = document.getElementById('header_tc_privacy_button');
+  if (rejectBtn) {
+    rejectBtn.click();
+    return true;
+  }
+
+  modal.closest('.cmp')?.remove();
   document.body.style.overflow = '';
   return true;
 };

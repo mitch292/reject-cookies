@@ -115,6 +115,7 @@ import {
   checkForMagefanCookieConsent,
   checkForXtbCookiesBar,
   checkForCheck24CookieConsent,
+  checkForOvhCloudCmp,
 } from './checks';
 import {
   closeOrRejectACookie,
@@ -233,6 +234,7 @@ import {
   closeOrRejectMagefanCookieConsent,
   closeOrRejectXtbCookiesBar,
   closeOrRejectCheck24CookieConsent,
+  closeOrRejectOvhCloudCmp,
 } from './rejectFlows';
 import { CookiePopupCheck } from './types';
 
@@ -931,6 +933,12 @@ export const commonCookiePopupChecks: CookiePopupCheck[] = [
     name: 'check24-cookie-consent',
     check: checkForCheck24CookieConsent,
     rejectOrClose: closeOrRejectCheck24CookieConsent,
+    successful: false,
+  },
+  {
+    name: 'ovhcloud-cmp',
+    check: checkForOvhCloudCmp,
+    rejectOrClose: closeOrRejectOvhCloudCmp,
     successful: false,
   },
 ];
